@@ -1,0 +1,21 @@
+# Build outputs
+*.dll
+*.pdb
+bin/
+obj/
+
+# Local editor / OS noise
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+
+# Do not publish local runtime config or logs with the source package.
+../../BepInEx/config/*.cfg
+../../BepInEx/LogOutput.log
+../../BepInEx/LogOutput*.log
+RELEASE_CHECKLIST.md
+SECURITY.md
+build.ps1
