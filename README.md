@@ -11,14 +11,20 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Language](https://img.shields.io/badge/UI-%E4%B8%AD%E6%96%87%20%7C%20English-orange)
 
+[![Item Spawner social preview](https://socialify.git.ci/MAakber/ItemSpawner/image?description=1&font=Inter&forks=1&issues=1&language=1&name=1&owner=1&pattern=Plus&pulls=1&stargazers=1&theme=Auto)](https://github.com/MAakber/ItemSpawner)
+
 </div>
+
+> [!WARNING]
+> 中文：本插件只在 `Casualties Unknown Demo V6.1` 上测试过，其他游戏版本的兼容性未知。  
+> English: This plugin has only been tested on `Casualties Unknown Demo V6.1`. Compatibility with other game versions is unknown.
 
 ## 目录 / Contents
 
 - [简介 / Overview](#简介--overview)
 - [功能 / Features](#功能--features)
 - [安装 / Install](#安装--install)
-- [构建 / Build](#构建--build)
+- [编译方法 / Compile Method](#编译方法--compile-method)
 - [配置 / Configuration](#配置--configuration)
 - [打包说明 / Packaging](#打包说明--packaging)
 - [作者 / Author](#作者--author)
@@ -26,9 +32,9 @@
 
 ## 简介 / Overview
 
-物品生成器是 `Casualties Unknown Demo` 的 BepInEx 插件，用于在游戏内搜索、筛选并生成已注册物品。它面向本地调试、测试和单机 Mod 使用，不包含网络访问或外部进程调用。
+物品生成器是 `Casualties Unknown Demo V6.1` 的 BepInEx 插件，用于在游戏内搜索、筛选并生成已注册物品。它面向本地调试、测试和单机 Mod 使用，不包含网络访问或外部进程调用。
 
-Item Spawner is a BepInEx plugin for `Casualties Unknown Demo`. It lets you search, filter, and spawn registered in-game items from an in-game panel. It is intended for local testing, debugging, and single-player mod use, with no network access or external process execution.
+Item Spawner is a BepInEx plugin tested on `Casualties Unknown Demo V6.1`. It lets you search, filter, and spawn registered in-game items from an in-game panel. It is intended for local testing, debugging, and single-player mod use, with no network access or external process execution.
 
 ## 功能 / Features
 
@@ -54,24 +60,28 @@ BepInEx/plugins/ItemSpawner/ItemSpawner.build.dll
 3. 启动游戏。 / Launch the game.
 4. 默认按 `LeftControl + I` 打开或关闭面板。 / Press `LeftControl + I` by default to open or close the panel.
 
-## 构建 / Build
+## 编译方法 / Compile Method
 
-从游戏根目录执行：
+在本地游戏目录中编译：
 
-Run from the game root:
+Compile from the local game directory:
 
 ```powershell
 cd Tools\ItemSpawner
 .\build.ps1
 ```
 
-脚本会编译 `Plugin.cs`，并把 DLL 部署到 `BepInEx/plugins/ItemSpawner/`。
+该方法会编译 `Plugin.cs`，并把生成的 DLL 放到：
 
-The script compiles `Plugin.cs` and deploys the DLL to `BepInEx/plugins/ItemSpawner/`.
+This method compiles `Plugin.cs` and places the generated DLL at:
 
-如果游戏正在运行，Windows 可能会锁定已部署的 DLL。请关闭游戏后重新执行构建脚本。
+```text
+BepInEx/plugins/ItemSpawner/ItemSpawner.build.dll
+```
 
-If the game is running, Windows may lock the deployed DLL. Close the game and run the build script again.
+如果游戏正在运行，Windows 可能会锁定已部署的 DLL。请关闭游戏后重新编译。
+
+If the game is running, Windows may lock the deployed DLL. Close the game and compile again.
 
 ## 配置 / Configuration
 
